@@ -1,0 +1,346 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f8f9fa;
+  /* Grid pattern background */
+  background-image: 
+    linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+    linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Top Navigation Bar */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background-color: transparent;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.top-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.top-nav-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: #3b5998;
+  color: white;
+  font-weight: bold;
+  font-family: serif;
+  border-radius: 4px;
+  font-size: 18px;
+}
+
+.top-nav-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.top-nav-title-main {
+  font-weight: 700;
+  color: #1e3a8a;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.top-nav-title-sub {
+  font-size: 10px;
+  color: #64748b;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.top-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 12px;
+  color: #475569;
+  font-weight: 600;
+}
+
+.nav-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-dot::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.nav-dot.light-blue::before { background-color: #93c5fd; }
+.nav-dot.blue::before { background-color: #3b82f6; }
+.nav-dot.dark-blue::before { background-color: #1e40af; }
+.nav-dot.gray::before { background-color: #94a3b8; }
+.nav-dot.green::before { background-color: #84cc16; }
+
+/* Page Header */
+.page-container {
+  padding: 32px 24px;
+}
+
+.app-header {
+  margin-bottom: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.app-header-text {
+  max-width: 600px;
+}
+
+.app-header h1 {
+  margin: 8px 0;
+  font-size: 42px;
+  font-family: "Merriweather", Georgia, serif;
+  color: #1e3a8a;
+  font-weight: 700;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #3b82f6;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
+.app-subtitle {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Table Controls */
+.table-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.table-search {
+  width: 320px;
+}
+
+.table-count {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* Table Styles */
+.custom-table .ant-table {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.custom-table .ant-table-thead > tr > th {
+  background: #f8fafc;
+  color: #1e293b;
+  font-weight: 700;
+  font-size: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.custom-table .ant-table-tbody > tr > td {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.siglum-name {
+  font-family: "Merriweather", Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.siglum-filename {
+  font-size: 11px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-family: monospace;
+}
+
+/* Pills */
+.pill-primary {
+  background-color: #3b82f6 !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 0 10px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+.pill-secondary {
+  background-color: #0ea5e9 !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 0 10px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+.pill-yes {
+  background-color: #e5e7eb !important;
+  color: #4b5563 !important;
+  border: none !important;
+  border-radius: 4px !important;
+  padding: 2px 8px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+.text-no {
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* Edit Button */
+.btn-edit {
+  border-radius: 16px !important;
+  color: #0ea5e9 !important;
+  border-color: #bae6fd !important;
+  font-size: 12px !important;
+  height: 28px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.btn-edit:hover {
+  background-color: #f0f9ff !important;
+}
+
+.siglum-preview-panel {
+  height: 100%;
+  border: 1px solid #e8eaed;
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  overflow-y: auto;
+}
+
+.siglum-preview-header {
+  margin-bottom: 20px;
+}
+
+.siglum-preview-header-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8c8c8c;
+}
+
+.siglum-preview-empty,
+.siglum-preview-malformed {
+  color: #8c8c8c;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.siglum-preview-warning {
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #c7513f;
+  font-weight: 600;
+}
+
+.siglum-preview-plaintext {
+  white-space: pre-wrap;
+  font-size: 14px;
+  color: #1f1f1f;
+}
+
+.siglum-preview-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.siglum-preview-metadata {
+  display: grid;
+  gap: 10px;
+}
+
+.siglum-preview-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.siglum-preview-label {
+  font-size: 11px;
+  color: #8c8c8c;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant: petite-caps;
+}
+
+.siglum-preview-value {
+  font-size: 15px;
+  color: #111827;
+  font-weight: 600;
+}
+
+.siglum-preview-empty-value {
+  color: #8c8c8c;
+  font-style: italic;
+}
+
+.siglum-preview-body {
+  font-size: 15px;
+  color: #1f1f1f;
+  line-height: 1.75;
+}
+
+.siglum-preview-body p {
+  margin: 0 0 12px;
+}
+
+.siglum-preview-body em {
+  font-style: italic;
+}
+
+.siglum-preview-body strong {
+  font-weight: 700;
+}
+
+.siglum-preview-body sup {
+  vertical-align: super;
+  font-size: 0.75em;
+}
