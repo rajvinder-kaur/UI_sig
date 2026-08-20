@@ -264,6 +264,90 @@ body {
   width: min(240px, calc(100vw - 48px));
 }
 
+.siglum-modal .ant-modal {
+  width: 100vw !important;
+  max-width: none;
+  margin: 0 auto;
+  padding-bottom: 0;
+}
+
+.siglum-modal .ant-modal-content {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  border-radius: 0;
+}
+
+.siglum-modal .ant-modal-body {
+  flex: 1;
+  height: auto !important;
+  max-height: none;
+  overflow-y: auto;
+}
+
+.siglum-modal-layout {
+  display: flex;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+.siglum-modal-column {
+  min-width: 0;
+}
+
+.siglum-modal-building-blocks {
+  flex: 1 1 25%;
+}
+
+.siglum-modal-editor {
+  flex: 2 1 50%;
+}
+
+.siglum-modal-preview {
+  flex: 1 1 25%;
+}
+
+@media (max-width: 900px) {
+  .siglum-modal-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .siglum-modal-column {
+    min-height: 240px;
+  }
+
+  .siglum-modal-editor {
+    min-height: 360px;
+  }
+
+  .siglum-modal-preview {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  .siglum-modal .ant-modal {
+    margin: 0 auto;
+  }
+
+  .siglum-modal .ant-modal-header {
+    padding: 16px 16px 12px;
+  }
+
+  .siglum-modal .ant-modal-body { padding: 12px; }
+
+  .siglum-modal .ant-modal-footer {
+    padding: 10px 12px;
+  }
+
+  .siglum-modal .ant-modal-footer .ant-btn {
+    min-width: 88px;
+  }
+}
+
 @media (max-width: 720px) {
   .siglum-building-blocks-panel {
     padding: 10px !important;

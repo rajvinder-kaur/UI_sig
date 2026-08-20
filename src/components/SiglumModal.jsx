@@ -198,10 +198,11 @@ export default function SiglumModal({ open, mode, siglumName, onClose, onSaved }
       <Modal
         open={open}
         title={title}
+        className="siglum-modal"
         onCancel={requestClose}
-        width="80%"
-        style={{ maxWidth: 1200, top: 20 }}
-        styles={{ body: { height: "70vh", overflowY: "auto" } }}
+        width="100vw"
+        style={{ maxWidth: "none", top: 0, margin: 0 }}
+        styles={{ body: { height: "min(70vh, 720px)", overflowY: "auto" } }}
         maskClosable={false}
         role="dialog"
         aria-labelledby="siglum-modal-title"
@@ -271,15 +272,8 @@ export default function SiglumModal({ open, mode, siglumName, onClose, onSaved }
               />
             )}
 
-            <div
-              style={{
-                display: "flex",
-                gap: 16,
-                flex: 1,
-                minHeight: 0,
-              }}
-            >
-              <div style={{ flex: "1 1 30%", minWidth: 0 }}>
+            <div className="siglum-modal-layout">
+              <div className="siglum-modal-column siglum-modal-building-blocks">
                 <SiglumBuildingBlocks
                   editorRef={editorRef}
                   hasEditorSelection={hasEditorSelection}
@@ -287,7 +281,7 @@ export default function SiglumModal({ open, mode, siglumName, onClose, onSaved }
                   languages={languages}
                 />
               </div>
-              <div style={{ flex: "1 1 40%", minWidth: 0 }}>
+              <div className="siglum-modal-column siglum-modal-editor">
                 <SiglumEditor
                   ref={editorRef}
                   value={xmlContent}
@@ -297,7 +291,7 @@ export default function SiglumModal({ open, mode, siglumName, onClose, onSaved }
                   onCursorChange={setIsCursorInAttribute}
                 />
               </div>
-              <div style={{ flex: "1 1 30%", minWidth: 0 }}>
+              <div className="siglum-modal-column siglum-modal-preview">
                 <PreviewPanel xml={xmlContent} />
               </div>
             </div>
