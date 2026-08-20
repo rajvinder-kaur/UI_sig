@@ -34,6 +34,20 @@ export default function SiglumBuildingBlocks({
 
   const inlineLayoutDisabled = !hasEditorSelection || isCursorInAttribute;
 
+  // shared grid box style for the compacted field groups
+  const gridBoxStyle = {
+    display: "grid",
+    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+    gap: 8,
+    padding: 8,
+    background: "#fff",
+    border: "1px solid #e0e0e0",
+    borderRadius: 4,
+  };
+
+  const cellLabelStyle = { fontSize: 12, fontWeight: 500, marginBottom: 4 };
+  const cellRowStyle = { display: "flex", gap: 4, alignItems: "center" };
+
   return (
     <div
       className="siglum-building-blocks-panel"
@@ -46,9 +60,8 @@ export default function SiglumBuildingBlocks({
         borderRadius: 4,
       }}
     >
-      {/* STRUCTURE */}
+      {/* SIGLUM - top */}
       <div className="bb-section">
-        <div className="bb-section-title">Structure</div>
         <Tooltip title="Wraps selection (or inserts at cursor) as <siglum xml:id=&quot;...&quot;>...</siglum>">
           <Button
             block
@@ -66,99 +79,107 @@ export default function SiglumBuildingBlocks({
 
       {/* METADATA */}
       <div className="bb-section">
-        <div className="bb-section-title">Metadata</div>
-
-        <div className="bb-row" style={{ marginBottom: 8 }}>
-          <div className="bb-label">Literature Type</div>
-          <Select
-            style={{ width: "100%" }}
-            value={literatureType}
-            onChange={setLiteratureType}
-            aria-label="Literature type"
-          >
-            <Option value="primary">Primary</Option>
-            <Option value="secondary">Secondary</Option>
-            <Option value="tertiary">Tertiary</Option>
-          </Select>
-          <Button
-            block
-            size="small"
-            style={{ marginTop: 4 }}
-            aria-label="Insert literature type"
-            onClick={() => insert(`<literatureType type="${literatureType}"/>`)}
-          >
-            Insert
-          </Button>
+        <div className="bb-section-title" style={{ marginBottom: 8 }}>
+          Metadata
         </div>
 
-        <div className="bb-row" style={{ marginBottom: 8 }}>
-          <div className="bb-label">Corpus</div>
-          <Select style={{ width: "100%" }} value={corpus} onChange={setCorpus} aria-label="Corpus">
-            <Option value="medicine">Medicine</Option>
-            <Option value="law">Law</Option>
-          </Select>
-          <Button
-            block
-            size="small"
-            style={{ marginTop: 4 }}
-            aria-label="Insert corpus"
-            onClick={() => insert(`<corpus type="${corpus}"/>`)}
-          >
-            Insert
-          </Button>
-        </div>
+        <div style={gridBoxStyle}>
+          {/* Literature Type */}
+          <div>
+            <div style={cellLabelStyle}>Literature Type</div>
+            <div className="bb-control-row" style={cellRowStyle}>
+              <Select
+                style={{ width: "100%" }}
+                value={literatureType}
+                onChange={setLiteratureType}
+                aria-label="Literature type"
+              >
+                <Option value="primary">Primary</Option>
+                <Option value="secondary">Secondary</Option>
+                <Option value="tertiary">Tertiary</Option>
+              </Select>
+              <Button
+                size="small"
+                aria-label="Insert literature type"
+                onClick={() => insert(`<literatureType type="${literatureType}"/>`)}
+              >
+                Insert
+              </Button>
+            </div>
+          </div>
 
-        <div className="bb-row" style={{ marginBottom: 8 }}>
-          <div className="bb-label">Main Language</div>
-          <Select
-            style={{ width: "100%" }}
-            placeholder="Select language"
-            value={mainLanguage}
-            onChange={setMainLanguage}
-            aria-label="Main language"
-          >
-            {(languages?.main_languages || []).map((lang) => (
-              <Option key={lang.iso_639_3 || lang.privateuse_language_code} value={JSON.stringify(lang)}>
-                {lang.display_name}
-              </Option>
-            ))}
-          </Select>
-          <Button
-            block
-            size="small"
-            style={{ marginTop: 4 }}
-            disabled={!mainLanguage}
-            aria-label="Insert main language"
-            onClick={() => {
-              const lang = JSON.parse(mainLanguage);
-              const code = lang.iso_639_3 || lang.privateuse_language_code;
-              insert(`<languageText xml:lang="${code}">\n    ${lang.display_name}\n</languageText>`);
-            }}
-          >
-            Insert
-          </Button>
-        </div>
+          {/* Corpus - parallel to Literature Type */}
+          <div>
+            <div style={cellLabelStyle}>Corpus</div>
+            <div className="bb-control-row" style={cellRowStyle}>
+              <Select style={{ width: "100%" }} value={corpus} onChange={setCorpus} aria-label="Corpus">
+                <Option value="medicine">Medicine</Option>
+                <Option value="law">Law</Option>
+              </Select>
+              <Button
+                size="small"
+                aria-label="Insert corpus"
+                onClick={() => insert(`<corpus type="${corpus}"/>`)}
+              >
+                Insert
+              </Button>
+            </div>
+          </div>
 
-        <div className="bb-row" style={{ marginBottom: 8 }}>
-          <div className="bb-label">Digital Edition</div>
-          <Select
-            style={{ width: "100%" }}
-            value={digitization}
-            onChange={setDigitization}
-            aria-label="Digital edition"
-          >
-            <Option value="true">Yes</Option>
-            <Option value="false">No</Option>
-          </Select>
-          <Button
-            block
-            size="small"
-            style={{ marginTop: 4 }}
-            aria-label="Insert digitization"
-            onClick={() => insert(`<digitization type="${digitization}"/>`)}
-          >
-            Insert
-          </Button>
+          {/* Digital Edition */}
+          <div>
+            <div style={cellLabelStyle}>Digital Edition</div>
+            <div className="bb-control-row" style={cellRowStyle}>
+              <Select
+                style={{ width: "100%" }}
+                value={digitization}
+                onChange={setDigitization}
+                aria-label="Digital edition"
+              >
+                <Option value="true">Yes</Option>
+                <Option value="false">No</Option>
+              </Select>
+              <Button
+                size="small"
+                aria-label="Insert digitization"
+                onClick={() => insert(`<digitization type="${digitization}"/>`)}
+              >
+                Insert
+              </Button>
+            </div>
+          </div>
+
+          {/* Main Language - parallel to Digital Edition */}
+          <div>
+            <div style={cellLabelStyle}>Main Language</div>
+            <div className="bb-control-row" style={cellRowStyle}>
+              <Select
+                style={{ width: "100%" }}
+                placeholder="Select language"
+                value={mainLanguage}
+                onChange={setMainLanguage}
+                aria-label="Main language"
+              >
+                {(languages?.main_languages || []).map((lang) => (
+                  <Option key={lang.iso_639_3 || lang.privateuse_language_code} value={JSON.stringify(lang)}>
+                    {lang.display_name}
+                  </Option>
+                ))}
+              </Select>
+              <Button
+                size="small"
+                disabled={!mainLanguage}
+                aria-label="Insert main language"
+                onClick={() => {
+                  const lang = JSON.parse(mainLanguage);
+                  const code = lang.iso_639_3 || lang.privateuse_language_code;
+                  insert(`<languageText xml:lang="${code}">\n    ${lang.display_name}\n</languageText>`);
+                }}
+              >
+                Insert
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -166,94 +187,97 @@ export default function SiglumBuildingBlocks({
 
       {/* CONTENT */}
       <div className="bb-section">
-        <div className="bb-section-title">Content</div>
+        <div className="bb-section-title" style={{ marginBottom: 8 }}>
+          Content
+        </div>
 
-        <div className="bb-row" style={{ marginBottom: 8 }}>
-          <div className="bb-label">Scripta</div>
-          <Select
-            style={{ width: "100%" }}
-            placeholder="Select scripta language"
-            value={scripta}
-            onChange={setScripta}
-            aria-label="Scripta language"
-          >
-            {(languages?.scripta_languages || []).map((lang, i) => (
-              <Option key={`${lang.code}-${i}`} value={JSON.stringify(lang)}>
-                {lang.display_name}
-                {!lang.code ? " (no code)" : ""}
-              </Option>
-            ))}
-          </Select>
-          <Button
-            block
-            size="small"
-            style={{ marginTop: 4 }}
-            disabled={!scripta}
-            aria-label="Insert scripta text"
-            onClick={() => {
-              const lang = JSON.parse(scripta);
-              if (lang.code) {
-                insert(`<scriptaText xml:lang="${lang.code}">\n    ${lang.display_name}\n</scriptaText>`);
-              } else {
-                insert(`<scriptaText>\n    ${lang.display_name}\n</scriptaText>`);
+        <div style={gridBoxStyle}>
+          {/* Scripta */}
+          <div>
+            <div style={cellLabelStyle}>Scripta</div>
+            <div className="bb-control-row" style={cellRowStyle}>
+              <Select
+                style={{ width: "100%" }}
+                placeholder="Select scripta language"
+                value={scripta}
+                onChange={setScripta}
+                aria-label="Scripta language"
+              >
+                {(languages?.scripta_languages || []).map((lang, i) => (
+                  <Option key={`${lang.code}-${i}`} value={JSON.stringify(lang)}>
+                    {lang.display_name}
+                    {!lang.code ? " (no code)" : ""}
+                  </Option>
+                ))}
+              </Select>
+              <Button
+                size="small"
+                disabled={!scripta}
+                aria-label="Insert scripta text"
+                onClick={() => {
+                  const lang = JSON.parse(scripta);
+                  if (lang.code) {
+                    insert(`<scriptaText xml:lang="${lang.code}">\n    ${lang.display_name}\n</scriptaText>`);
+                  } else {
+                    insert(`<scriptaText>\n    ${lang.display_name}\n</scriptaText>`);
+                  }
+                }}
+              >
+                Insert
+              </Button>
+            </div>
+          </div>
+
+          {/* Text Date - parallel to Scripta */}
+          <div>
+            <div style={cellLabelStyle}>Text Date</div>
+            <Popover
+              open={dateOpen}
+              onOpenChange={setDateOpen}
+              trigger="click"
+              title="Insert date"
+              content={
+                <div className="bb-date-popover">
+                  <div className="bb-label">TEXTDATE (free text)</div>
+                  <Input
+                    placeholder="e.g. mid-14th century"
+                    value={textDate}
+                    onChange={(e) => setTextDate(e.target.value)}
+                    style={{ marginBottom: 8 }}
+                  />
+                  <div className="bb-label">NUMDATE (structured)</div>
+                  <Input
+                    placeholder="e.g. 1350"
+                    value={numDate}
+                    onChange={(e) => setNumDate(e.target.value)}
+                    style={{ marginBottom: 8 }}
+                  />
+                  <Button
+                    block
+                    type="primary"
+                    onClick={() => {
+                      insert(
+                        `<dateText type="preferred" when="${numDate}">\n    ${textDate}\n</dateText>`
+                      );
+                      setDateOpen(false);
+                    }}
+                  >
+                    Insert Date
+                  </Button>
+                </div>
               }
-            }}
-          >
-            Insert
-          </Button>
+            >
+              <Button block aria-label="Open insert date dialog">
+                Insert Date...
+              </Button>
+            </Popover>
+          </div>
         </div>
       </div>
 
       <Divider style={{ margin: "12px 0" }} />
 
-      {/* TEXT DATE */}
-      <div className="bb-section">
-        <div className="bb-section-title">Text Date</div>
-        <Popover
-          open={dateOpen}
-          onOpenChange={setDateOpen}
-          trigger="click"
-          title="Insert date"
-          content={
-            <div style={{ width: 240 }}>
-              <div className="bb-label">TEXTDATE (free text)</div>
-              <Input
-                placeholder="e.g. mid-14th century"
-                value={textDate}
-                onChange={(e) => setTextDate(e.target.value)}
-                style={{ marginBottom: 8 }}
-              />
-              <div className="bb-label">NUMDATE (structured)</div>
-              <Input
-                placeholder="e.g. 1350"
-                value={numDate}
-                onChange={(e) => setNumDate(e.target.value)}
-                style={{ marginBottom: 8 }}
-              />
-              <Button
-                block
-                type="primary"
-                onClick={() => {
-                  insert(
-                    `<dateText type="preferred" when="${numDate}">\n    ${textDate}\n</dateText>`
-                  );
-                  setDateOpen(false);
-                }}
-              >
-                Insert Date
-              </Button>
-            </div>
-          }
-        >
-          <Button block aria-label="Open insert date dialog">
-            Insert Date...
-          </Button>
-        </Popover>
-      </div>
-
-      <Divider style={{ margin: "12px 0" }} />
-
-      {/* INLINE LAYOUT */}
+      {/* INLINE LAYOUT - unchanged */}
       <div className="bb-section">
         <div className="bb-section-title">Inline Layout</div>
         <div style={{ fontSize: 12, color: "#888", marginBottom: 6 }}>
@@ -265,7 +289,7 @@ export default function SiglumBuildingBlocks({
             Select text in the editor first.
           </div>
         )}
-        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+        <div className="bb-inline-controls" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
           <Button
             size="small"
             disabled={inlineLayoutDisabled}
@@ -297,6 +321,14 @@ export default function SiglumBuildingBlocks({
             onClick={() => insert('<hi rend="sup">|</hi>', { wrapSelection: true })}
           >
             Sup
+          </Button>
+          <Button
+            size="small"
+            disabled={inlineLayoutDisabled}
+            aria-label="Make selection subscript"
+            onClick={() => insert('<hi rend="sub">|</hi>', { wrapSelection: true })}
+          >
+            Sub
           </Button>
         </div>
       </div>

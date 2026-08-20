@@ -243,6 +243,52 @@ body {
   background-color: #f0f9ff !important;
 }
 
+.siglum-building-blocks-panel {
+  min-width: 0;
+}
+
+.bb-control-row {
+  min-width: 0;
+}
+
+.bb-control-row .ant-select {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.bb-control-row .ant-btn {
+  flex: 0 0 auto;
+}
+
+.bb-date-popover {
+  width: min(240px, calc(100vw - 48px));
+}
+
+@media (max-width: 720px) {
+  .siglum-building-blocks-panel {
+    padding: 10px !important;
+  }
+
+  .siglum-building-blocks-panel > .bb-section > div[style*="grid"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .bb-control-row {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .bb-control-row .ant-select {
+    flex-basis: 100%;
+  }
+
+  .bb-control-row .ant-btn {
+    width: 100%;
+  }
+}
+
 .siglum-preview-panel {
   height: 100%;
   border: 1px solid #e8eaed;
